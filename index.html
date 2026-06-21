@@ -1,0 +1,193 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Ajantha Tiffin Center - Hyderabad</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <!-- Navbar -->
+    <nav>
+        <div class="logo">Ajantha Tiffin Center</div>
+        <ul class="nav-links">
+            <li><a href="#home">Home</a></li>
+            <li><a href="#menu">Menu</a></li>
+            <li><a href="#" onclick="openCart(); return false;">Cart (<span id="cartCount">0</span>)</a></li>
+            <li><a href="#about">About</a></li>
+            <li><a href="#contact">Contact</a></li>
+        </ul>
+    </nav>
+
+    <!-- Hero Section -->
+    <section id="home" class="hero">
+        <div class="hero-content">
+            <h1>Welcome to Ajantha Tiffin Center</h1>
+            <p>Serving Hot & Fresh Tiffins in Hyderabad Since Years</p>
+            <a href="#menu" class="btn">View Menu</a>
+        </div>
+    </section>
+
+    <!-- Menu Section -->
+    <section id="menu" class="menu">
+        <h2>Our Menu</h2>
+        <p class="menu-note">Items meeda click chesi cart lo add cheyandi</p>
+        <div class="menu-items">
+            <div class="item" data-name="Idly" data-price="30">
+                <h3>Idly</h3>
+                <p>Soft & fluffy steamed idly</p>
+                <span class="price">₹30</span>
+                <button class="add-btn">Add to Cart</button>
+            </div>
+            <div class="item" data-name="Dosa" data-price="40">
+                <h3>Dosa</h3>
+                <p>Crispy golden dosa</p>
+                <span class="price">₹40</span>
+                <button class="add-btn">Add to Cart</button>
+            </div>
+            <div class="item" data-name="Tea" data-price="10">
+                <h3>Tea</h3>
+                <p>Refreshing hot tea</p>
+                <span class="price">₹10</span>
+                <button class="add-btn">Add to Cart</button>
+            </div>
+            <div class="item" data-name="Meals" data-price="80">
+                <h3>Meals</h3>
+                <p>Full Andhra meals</p>
+                <span class="price">₹80</span>
+                <button class="add-btn">Add to Cart</button>
+            </div>
+        </div>
+    </section>
+
+    <!-- Cart Popup Modal -->
+    <div id="cartModal" class="modal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h3>🛒 Your Cart</h3>
+                <span class="close-btn" onclick="closeModal('cartModal')">&times;</span>
+            </div>
+            <div class="modal-body">
+                <div id="cartItems" class="cart-items">
+                    <p class="empty-cart">Cart empty ga undi. Menu nunchi items add cheyandi.</p>
+                </div>
+            <div class="modal-footer" id="cartFooter" style="display: none;">
+                <h3 style="width: 100%; text-align: center; margin-bottom: 1rem;">Total: ₹<span id="cartTotal">0</span></h3>
+                <button class="btn" onclick="proceedToCheckout()" style="width: 100%;">Proceed to Order</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Order Details Popup Modal -->
+    <div id="orderModal" class="modal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h3>📝 Complete Your Order</h3>
+                <span class="close-btn" onclick="closeModal('orderModal')">&times;</span>
+            </div>
+            <div class="modal-body">
+                <div class="order-summary">
+                    <h4>Order Summary</h4>
+                    <div id="orderItemsList"></div>
+                    <h4 style="margin-top: 1rem; color: #d32f2f;">Total: ₹<span id="finalTotal">0</span></h4>
+                </div>
+                <form id="orderForm">
+                    <input type="text" id="name" placeholder="Mee Peru" required>
+                    <input type="tel" id="phone" placeholder="Phone Number" required>
+                    <textarea id="address" placeholder="Delivery Address" rows="3" required></textarea>
+                    <select id="payment" required>
+                        <option value="">Payment Method Select Cheyandi</option>
+                        <option value="Cash on Delivery">Cash on Delivery</option>
+                        <option value="UPI">UPI</option>
+                        <option value="Card">Card</option>
+                    </select>
+                </form>
+            </div>
+            <div class="modal-footer">
+                <button class="btn" onclick="document.getElementById('orderForm').requestSubmit()" style="width: 100%;">Place Order</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Order Success Popup -->
+    <div id="successModal" class="modal">
+        <div class="modal-content" style="max-width: 400px;">
+            <div class="modal-body" style="text-align: center; padding: 3rem 2rem;">
+                <div style="font-size: 4rem; margin-bottom: 1rem;">✅</div>
+                <h2 style="color: #2e7d32; margin-bottom: 1rem;">Order Successful!</h2>
+                <p>Mee order successfully place ayyindi</p>
+            </div>
+        </div>
+    </div>
+
+    <!-- Receipt Popup Modal -->
+    <div id="receiptModal" class="modal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h3>🧾 Order Receipt</h3>
+                <span class="close-btn" onclick="showThankYou()">&times;</span>
+            </div>
+            <div class="modal-body">
+                <p><strong>Order ID:</strong> <span id="orderId"></span></p>
+                <p><strong>Date:</strong> <span id="orderDate"></span></p>
+                <hr style="margin: 1rem 0; border: 1px dashed #ddd;">
+                <p><strong>Name:</strong> <span id="rName"></span></p>
+                <p><strong>Phone:</strong> <span id="rPhone"></span></p>
+                <div id="rItemsList" style="margin: 1rem 0;"></div>
+                <p style="font-size: 1.3rem; color: #d32f2f;"><strong>Grand Total: ₹<span id="rTotal"></span></strong></p>
+                <p><strong>Address:</strong> <span id="rAddress"></span></p>
+                <p><strong>Payment:</strong> <span id="rPayment"></span></p>
+            </div>
+            <div class="modal-footer">
+                <button onclick="window.print()" class="btn">Print Receipt</button>
+                <button onclick="showThankYou()" class="btn" style="background: #4caf50;">Done</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Thank You Popup -->
+    <div id="thankYouModal" class="modal">
+        <div class="modal-content" style="max-width: 400px;">
+            <div class="modal-body" style="text-align: center; padding: 3rem 2rem;">
+                <div style="font-size: 4rem; margin-bottom: 1rem;">🙏</div>
+                <h2 style="color: #d32f2f; margin-bottom: 1rem;">Thank You!</h2>
+                <p>Visit Again</p>
+                <p style="margin-top: 1rem; color: #666; font-size: 0.9rem;">Order confirm cheyadaniki memu call chestam</p>
+            </div>
+            <div class="modal-footer">
+                <button onclick="closeModal('thankYouModal')" class="btn" style="width: 100%;">Close</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- About Section -->
+    <section id="about" class="about">
+        <h2>About Us</h2>
+        <p>Ajantha Tiffin Center is run by Mrs. Afreen. We serve the most hygienic and tasty tiffins in Hyderabad.</p>
+        <div class="timings">
+            <h3>Shop Timings</h3>
+            <p><strong>Morning:</strong> 7:00 AM to 11:00 AM</p>
+            <p><strong>Evening:</strong> 5:00 PM to 9:00 PM</p>
+        </div>
+    </section>
+
+    <!-- Contact Section -->
+    <section id="contact" class="contact">
+        <h2>Contact Us</h2>
+        <div class="contact-info">
+            <p><strong>Owner:</strong> Afreen</p>
+            <p><strong>Phone:</strong> 9441414593</p>
+            <p><strong>Address:</strong> Banjara Hills, Hyderabad.</p>
+        </div>
+        <div class="buttons">
+            <a href="tel:+919441414593" class="btn">Call Now</a>
+        </div>
+    </section>
+
+    <footer>
+        <p>© 2026 Ajantha Tiffin Center. Made with ❤️ for Future Interns Task-3</p>
+    </footer>
+
+    <script src="script.js"></script>
+</body>
+</html>
